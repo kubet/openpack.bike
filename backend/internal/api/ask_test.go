@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -307,9 +308,9 @@ func TestAskCalibration(t *testing.T) {
 // confidence); a free rider's aren't sent.
 func TestWorkoutWords(t *testing.T) {
 	jevSrv := fakeJev(t, func(q, name string) string { return "" })
-	calls := 0
+	var calls atomic.Int32 // the phrases are asked at once
 	jevSrv.Config.Handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		calls++
+		calls.Add(1)
 		var in struct{ State map[string]string }
 		json.NewDecoder(r.Body).Decode(&in)
 		zone := map[string]string{"crit pace": "vo2max", "banana": "none"}[in.State["phrase"]]
@@ -335,16 +336,16 @@ func TestWorkoutWords(t *testing.T) {
 		t.Fatalf("a bad phrase = %d", st)
 	}
 	// The same words five times are one reading: one call.
-	calls = 0
-	if st := ana.do("POST", "/api/v1/me/workout/words", map[string]any{"phrases": []string{"crit pace", "crit pace", "crit pace", "crit pace", "crit pace"}}, &out); st != 200 || calls != 1 {
-		t.Fatalf("five of the same = %d, %d calls", st, calls)
+	calls.Store(0)
+	if st := ana.do("POST", "/api/v1/me/workout/words", map[string]any{"phrases": []string{"crit pace", "crit pace", "crit pace", "crit pace", "crit pace"}}, &out); st != 200 || calls.Load() != 1 {
+		t.Fatalf("five of the same = %d, %d calls", st, calls.Load())
 	}
 	// One phrase too long and too many phrases: the first five that are phrases are read (one long
 	// phrase or a sixth was a 400 for all of them).
-	calls = 0
+	calls.Store(0)
 	long := "gran fondo pace like the pros riding up stelvio pass"
-	if st := ana.do("POST", "/api/v1/me/workout/words", map[string]any{"phrases": []string{long, "crit pace", "banana", "fondo pace", "tempo ish", "sweet ish", "last one"}}, &out); st != 200 || out.Zones["crit pace"] != "vo2max" || calls != 5 {
-		t.Fatalf("a long phrase among seven = %d %+v, %d calls", st, out, calls)
+	if st := ana.do("POST", "/api/v1/me/workout/words", map[string]any{"phrases": []string{long, "crit pace", "banana", "fondo pace", "tempo ish", "sweet ish", "last one"}}, &out); st != 200 || out.Zones["crit pace"] != "vo2max" || calls.Load() != 5 {
+		t.Fatalf("a long phrase among seven = %d %+v, %d calls", st, out, calls.Load())
 	}
 }
 
