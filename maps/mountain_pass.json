@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "name": "Mountain Pass",
+    "description": "A serious mountain pass with a 60-metre climb.",
+    "seed": 99,
+    "biome": "alpine",
+    "weather": "overcast",
+    "segments": [
+      {
+        "id": "climb",
+        "name": "Mountain Pass",
+        "startS": 200,
+        "endS": 1200,
+        "kind": "kom"
+      },
+      {
+        "id": "descent",
+        "name": "Descent",
+        "startS": 1200,
+        "endS": 2200,
+        "kind": "descent"
+      }
+    ]
+  },
+  "controlPoints": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    {
+      "x": 200,
+      "y": 4,
+      "z": -50
+    },
+    {
+      "x": 360,
+      "y": 12,
+      "z": -180
+    },
+    {
+      "x": 420,
+      "y": 28,
+      "z": -340
+    },
+    {
+      "x": 360,
+      "y": 50,
+      "z": -500
+    },
+    {
+      "x": 200,
+      "y": 60,
+      "z": -600
+    },
+    {
+      "x": 0,
+      "y": 50,
+      "z": -660
+    },
+    {
+      "x": -200,
+      "y": 32,
+      "z": -640
+    },
+    {
+      "x": -360,
+      "y": 16,
+      "z": -540
+    },
+    {
+      "x": -420,
+      "y": 6,
+      "z": -380
+    },
+    {
+      "x": -360,
+      "y": 0,
+      "z": -200
+    },
+    {
+      "x": -200,
+      "y": -2,
+      "z": -50
+    }
+  ]
+}

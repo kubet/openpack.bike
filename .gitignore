@@ -1,0 +1,38 @@
+# Dependencies, generated assets and local tooling
+node_modules/
+public/dist/
+assets/polyhaven/
+.venv/
+.DS_Store
+*.log
+.test-artifacts/
+performance/
+.release/
+.claude/
+
+# Rider data, credentials and machine-specific deployment configuration
+maps/imported/
+*.fit
+*.gpx
+*.tcx
+*.db
+*.db-*
+*.sqlite*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+/deploy/
+
+# Native build and Xcode user state
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# OpenPack's own rider and bike: not in the public source (cyclist/stand-in is)
+/cyclist/*.glb
+/cyclist/appearance/

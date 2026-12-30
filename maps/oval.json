@@ -1,0 +1,19 @@
+{
+  "name": "Oval",
+  "description": "A wide oval test loop with one big hill.",
+  "seed": 7,
+  "biome": "temperate",
+  "weather": "sunny",
+  "segments": [
+    {
+      "id": "back-climb",
+      "name": "Back-Stretch Climb",
+      "startS": 350,
+      "endS": 800,
+      "kind": "kom"
+    }
+  ],
+  "scale_m_per_px": 4,
+  "elevation_max_m": 14,
+  "elevation_offset_m": -8.5
+}

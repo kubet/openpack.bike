@@ -1,0 +1,18 @@
+{
+  "rock": {
+    "id": "rock_face_03",
+    "note": "Grey-brown weathered rock face"
+  },
+  "grass": {
+    "id": "forrest_ground_01",
+    "note": "Dark mossy forest floor"
+  },
+  "snow": {
+    "id": "snow_02",
+    "note": "Crisp granular snow"
+  },
+  "dirt": {
+    "id": "rocky_terrain_02",
+    "note": "Dry rocky earth + small stones"
+  }
+}

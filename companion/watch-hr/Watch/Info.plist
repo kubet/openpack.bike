@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleDisplayName</key><string>Watch HR</string>
+<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>WKApplication</key><true/>
+<key>WKWatchOnly</key><true/>
+<key>WKBackgroundModes</key><array><string>workout-processing</string></array>
+<key>UIBackgroundModes</key><array><string>bluetooth-peripheral</string></array>
+<key>NSBluetoothAlwaysUsageDescription</key><string>Broadcast your live heart rate as a standard Bluetooth heart-rate sensor while you choose to share it.</string>
+<key>NSHealthShareUsageDescription</key><string>Read live heart rate while you choose to share it with your ride.</string>
+<key>NSHealthUpdateUsageDescription</key><string>Run a heart-rate measurement session. The app discards its temporary workout instead of saving a duplicate ride.</string>
+</dict></plist>

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Pandazole_Lowpoly_Asset_Bundle
+* source:	https://sketchfab.com/3d-models/pandazole-lowpoly-asset-bundle-38de5975bbf04198a158a8aee0017f37
+* author:	Pandazole (https://sketchfab.com/Pandazole)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Pandazole_Lowpoly_Asset_Bundle" (https://sketchfab.com/3d-models/pandazole-lowpoly-asset-bundle-38de5975bbf04198a158a8aee0017f37) by Pandazole (https://sketchfab.com/Pandazole) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

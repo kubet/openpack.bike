@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "name": "Sunset Descent",
+    "description": "Climb from the dunes to the mesa lookout at sunset, then a long warm descent.",
+    "seed": 4242,
+    "biome": "desert",
+    "weather": "sunset",
+    "world": "sunset_dunes",
+    "segments": [
+      {
+        "id": "mesa_climb",
+        "name": "Mesa Climb",
+        "startS": 100,
+        "endS": 1500,
+        "kind": "kom"
+      },
+      {
+        "id": "long_desc",
+        "name": "Long Descent",
+        "startS": 1500,
+        "endS": 3000,
+        "kind": "descent"
+      }
+    ]
+  },
+  "controlPoints": [
+    {
+      "x": 0,
+      "y": 30,
+      "z": 0
+    },
+    {
+      "x": 180,
+      "y": 60,
+      "z": -120
+    },
+    {
+      "x": 320,
+      "y": 95,
+      "z": -260
+    },
+    {
+      "x": 380,
+      "y": 120,
+      "z": -400
+    },
+    {
+      "x": 280,
+      "y": 110,
+      "z": -540
+    },
+    {
+      "x": 100,
+      "y": 80,
+      "z": -600
+    },
+    {
+      "x": -100,
+      "y": 40,
+      "z": -560
+    },
+    {
+      "x": -280,
+      "y": 20,
+      "z": -460
+    },
+    {
+      "x": -380,
+      "y": 14,
+      "z": -300
+    },
+    {
+      "x": -340,
+      "y": 18,
+      "z": -140
+    },
+    {
+      "x": -200,
+      "y": 24,
+      "z": -40
+    },
+    {
+      "x": -50,
+      "y": 28,
+      "z": 0
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# OpenPack: everything a visitor sees may be indexed; the API is not a page.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://openpack.bike/sitemap.xml

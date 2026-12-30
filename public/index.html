@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpenPack — indoor cycling in your browser</title>
+    <meta name="description" content="OpenPack is a free indoor cycling game in your browser. Ride real roads and stylized worlds with a smart trainer, power meter or keyboard: races, group rides, workouts and friends. Free beta." />
+    <link rel="canonical" href="https://openpack.bike/" />
+    <!-- Link previews (Open Graph, X/Twitter) and search: what OpenPack is, its share image. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenPack" />
+    <meta property="og:title" content="OpenPack — indoor cycling in your browser" />
+    <meta property="og:description" content="Ride real roads and stylized worlds with a smart trainer, power meter or keyboard: races, group rides, workouts and friends. Free beta." />
+    <meta property="og:url" content="https://openpack.bike/" />
+    <meta property="og:image" content="https://openpack.bike/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Low-poly cyclists riding a winding mountain road in OpenPack" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OpenPack — indoor cycling in your browser" />
+    <meta name="twitter:description" content="Ride real roads with a smart trainer, power meter or keyboard: races, group rides, workouts. Free beta." />
+    <meta name="twitter:image" content="https://openpack.bike/og-image.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OpenPack","url":"https://openpack.bike/","image":"https://openpack.bike/og-image.jpg","description":"A free indoor cycling game in your browser: ride real roads and stylized worlds with a smart trainer, power meter or keyboard, in races, group rides and workouts.","applicationCategory":"GameApplication","applicationSubCategory":"Indoor cycling","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and WebGL; Web Bluetooth for trainers and sensors","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <!-- Installable (Add to Home Screen / Install app): the manifest, the bar colour, iOS's icon. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0e1117" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="OpenPack" />
+    <!-- The rider model, fetched early where the browser reuses the early fetch (Chromium). Safari
+         doesn't: it downloaded the 3.7 MB twice, so there the model loader's own fetch is the one. -->
+    <script>if (navigator.userAgentData) { const l = document.createElement("link"); l.rel = "preload"; l.as = "fetch"; l.crossOrigin = "anonymous"; l.href = "/cyclist/cyclist-animation-suite.glb?rev=ride8"; document.head.append(l); }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      :root {
+        --bg: #0e1117;
+        --bg2: #161b22;
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --accent: #f0c93a;
+        --accent2: #3a8aa1;
+        --danger: #ff6464;
+        --radius: 14px;
+        --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+      * { box-sizing: border-box; }
+      html, body, #root { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--fg); }
+      body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      button { font-family: inherit; }
+
+      /* Splash shown until React mounts. Faster transition + sky-tinted
+         gradient so it blends straight into the InstantBackdrop instead
+         of fading from black-on-black to sky-blue. */
+      .boot-splash { position: fixed; inset: 0; display: grid; place-items: center; background: linear-gradient(180deg, #0e1117 0%, #0a0d12 65%, #11141d 100%); z-index: 5; transition: opacity 220ms ease; }
+      .boot-splash .inner { text-align: center; }
+      .boot-splash h1 { margin: 0 0 8px; font-size: 36px; font-weight: 800; letter-spacing: 0.5px; }
+      .boot-splash h1 span { color: var(--accent); }
+      .boot-splash p { margin: 0; color: var(--muted); }
+      .boot-splash .spinner { margin: 24px auto 0; width: 28px; height: 28px; border: 3px solid #2a313a; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      /* The description under the splash (and all a page without script shows). */
+      .static-home { max-width: 760px; margin: 0 auto; padding: 48px 20px; line-height: 1.6; color: #c9d1d9; }
+      .static-home h1 { margin: 0; font-size: 40px; color: var(--fg); }
+      .static-home h2 { margin: 32px 0 8px; font-size: 22px; color: var(--fg); }
+      .static-home .static-lead { margin: 4px 0 20px; color: var(--accent); font-weight: 700; }
+      .static-home strong { color: var(--fg); }
+      .static-home .static-shot { display: block; width: 100%; height: auto; margin: 0 0 20px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <!-- The splash comes first: on a slow line the page arrives in pieces, and the text below could
+         paint before a splash that came after it. -->
+    <div class="boot-splash" id="boot-splash">
+      <div class="inner">
+        <h1><svg height="34" style="display:block;width:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1894.2 320.1" role="img" aria-label="OpenPack"><path fill="#F5F4F4" d="M0 71C0 25.2 25.2 0 71 0L121.3 0C167.1 0 192.3 25.2 192.3 71L192.3 249.1C192.3 294.9 167.1 320.1 121.3 320.1L71 320.1C25.2 320.1 0 294.9 0 249.1ZM64.2 241.3C64.2 252.7 71.2 259.8 82.7 259.8L109.6 259.8C121.1 259.8 128.1 252.7 128.1 241.3L128.1 78.8C128.1 67.3 121.1 60.3 109.6 60.3L82.7 60.3C71.2 60.3 64.2 67.3 64.2 78.8ZM233.3 2.8L365.6 2.8C409.7 2.8 434.1 27.1 434.1 71.3L434.1 127.6C434.1 167.5 417.5 188.9 378.9 199L295.7 220.7L295.7 316.9L233.3 316.9ZM295.7 61L295.7 158L359.5 143.1C366.1 141.5 371.7 134.5 371.7 127.7L371.7 78C371.7 67.7 365 61 354.7 61ZM475.4 2.8L661.5 2.8L661.5 61L537.8 61L537.8 119.9L640.4 119.9L617.2 175.6L537.8 175.6L537.8 253.9L661.5 253.9L661.5 316.9L475.4 316.9ZM701.1 2.8L763.5 2.8L855.2 181L855.2 2.8L917.6 2.8L917.6 316.9L855.2 316.9L763.5 138.7L763.5 316.9L701.1 316.9Z"/><path fill="#FDC826" d="M957.3 2.8L1089.6 2.8C1133.8 2.8 1158.1 27.1 1158.1 71.3L1158.1 127.6C1158.1 167.5 1141.5 188.9 1102.9 199L1019.7 220.7L1019.7 316.9L957.3 316.9ZM1019.7 61L1019.7 158L1083.5 143.1C1090.1 141.5 1095.7 134.5 1095.7 127.7L1095.7 78C1095.7 67.7 1089 61 1078.7 61ZM1142.4 316.9L1242.7 2.8L1314.6 2.8L1415 316.9L1349.4 316.9L1278.7 95.7L1208 316.9ZM1631.2 123.1L1631.2 72.5C1631.2 25.7 1605.5 0 1558.7 0L1504.5 0C1457.7 0 1432 25.7 1432 72.5L1432 247.6C1432 294.3 1457.7 320.1 1504.5 320.1L1558.7 320.1C1605.5 320.1 1631.2 294.3 1631.2 247.6L1631.2 185.5L1567 185.5L1567 240.8C1567 252.2 1559.4 259.8 1548 259.8L1515.2 259.8C1503.8 259.8 1496.2 252.2 1496.2 240.8L1496.2 79.3C1496.2 67.9 1503.8 60.3 1515.2 60.3L1548 60.3C1559.4 60.3 1567 67.9 1567 79.3L1567 123.1ZM1670.5 2.8L1732.9 2.8L1732.9 140.6L1822.9 2.8L1894.2 2.8L1794.2 155.9L1890.7 316.9L1819.4 316.9L1732.9 172.6L1732.9 316.9L1670.5 316.9Z"/></svg></h1>
+        <p>warming up the legs...</p>
+        <div class="spinner"></div>
+      </div>
+    </div>
+    <!-- What OpenPack is, readable before (and without) the game's script: search engines and the
+         Google sign-in review read it here. The game replaces it when it starts. -->
+    <div id="root">
+      <main class="static-home">
+        <h1>OpenPack</h1>
+        <p class="static-lead">A free indoor cycling game in your browser. Free beta.</p>
+        <p>Put your bike on a smart trainer, connect it (or a power meter and heart rate monitor) over Bluetooth, and ride. No trainer? Ride with the keyboard. The trainer's resistance follows the road: climbs get harder, descents and drafting get easier.</p>
+        <ul>
+          <li><strong>Real roads and stylized worlds:</strong> ride built-in routes, draw your own on a map, or import a GPX or FIT file and ride its real streets, hills and scenery from OpenStreetMap.</li>
+          <li><strong>Ride with others:</strong> join the pack on any route, race, schedule group rides, and add friends to see who is riding.</li>
+          <li><strong>Train:</strong> structured workouts in ERG mode, training plans, your power curve and zones; rides go to Strava or intervals.icu, or download as FIT files for Garmin Connect.</li>
+          <li><strong>Works with your gear:</strong> FTMS smart trainers (Zwift Hub included), Bluetooth power meters, heart rate monitors, Zwift Click and game controllers.</li>
+        </ul>
+        <h2>Accounts</h2>
+        <p>Riding needs no account. A free account keeps your rides, progress, settings and friends on every device. Sign in with Google or with a 6-digit code sent to your email. With Google, OpenPack receives only your email address and name: the email identifies your account and your first name becomes your rider name. OpenPack doesn't access any other Google data, show ads, or sell data.</p>
+        <p><a href="https://openpack.bike/privacy">Privacy Policy</a> · <a href="https://openpack.bike/terms">Terms of Service</a> · <a href="https://github.com/kubet/openpack.bike">Source on GitHub</a> · <a href="/terrain-attribution.html">Credits</a></p>
+        <noscript><p>OpenPack runs in your browser and needs JavaScript and WebGL.</p></noscript>
+      </main>
+    </div>
+    <noscript><style>.boot-splash { display: none; }</style></noscript>
+    <script type="module" src="/dist/main.js"></script>
+  </body>
+</html>

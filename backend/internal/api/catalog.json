@@ -1,0 +1,57 @@
+{
+ "harbour_crit": [
+  "race",
+  "workout",
+  "coach"
+ ],
+ "coastline_tt": [
+  "workout",
+  "coach",
+  "race",
+  "group"
+ ],
+ "dune_rollers": [
+  "race",
+  "workout",
+  "coach",
+  "group"
+ ],
+ "sunset_circuit": [
+  "race",
+  "group"
+ ],
+ "lighthouse_hills": [
+  "race",
+  "group"
+ ],
+ "valley_classic": [
+  "race",
+  "group"
+ ],
+ "caldera_rim": [
+  "race",
+  "group"
+ ],
+ "summit_road": [
+  "race",
+  "group"
+ ],
+ "long_road": [
+  "workout",
+  "coach",
+  "group"
+ ],
+ "volcano_switchbacks": [
+  "race",
+  "group"
+ ],
+ "fjord_fondo": [
+  "group"
+ ],
+ "metric_century": [
+  "group"
+ ],
+ "tour_of_the_peaks": [
+  "group"
+ ]
+}

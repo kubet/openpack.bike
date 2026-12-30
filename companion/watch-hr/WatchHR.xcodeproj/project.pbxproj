@@ -1,0 +1,68 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {};
+  objectVersion = 56;
+  objects = {
+    A00000000000000000000001 = {isa = PBXBuildFile; fileRef = B00000000000000000000001;};
+    A00000000000000000000002 = {isa = PBXBuildFile; fileRef = B00000000000000000000002;};
+    A00000000000000000000003 = {isa = PBXBuildFile; fileRef = B00000000000000000000003;};
+    A00000000000000000000004 = {isa = PBXBuildFile; fileRef = B00000000000000000000004;};
+    A00000000000000000000008 = {isa = PBXBuildFile; fileRef = B00000000000000000000008;};
+    B00000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHRApp.swift; sourceTree = "<group>";};
+    B00000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartSession.swift; sourceTree = "<group>";};
+    B00000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartLink.swift; sourceTree = "<group>";};
+    B00000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartWire.swift; sourceTree = "<group>";};
+    B00000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
+    B00000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WatchHR.entitlements; sourceTree = "<group>";};
+    B00000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchHR.app; sourceTree = BUILT_PRODUCTS_DIR;};
+    B00000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HeartBluetoothFactory.m; sourceTree = "<group>";};
+    B00000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HeartBluetoothFactory.h; sourceTree = "<group>";};
+    C00000000000000000000001 = {isa = PBXGroup; children = (C00000000000000000000002,C00000000000000000000003,C00000000000000000000004); sourceTree = "<group>";};
+    C00000000000000000000002 = {isa = PBXGroup; children = (B00000000000000000000001,B00000000000000000000002,B00000000000000000000003,B00000000000000000000005,B00000000000000000000006,B00000000000000000000008,B00000000000000000000009); path = Watch; sourceTree = "<group>";};
+    C00000000000000000000003 = {isa = PBXGroup; children = (B00000000000000000000004); path = Shared; sourceTree = "<group>";};
+    C00000000000000000000004 = {isa = PBXGroup; children = (B00000000000000000000007); name = Products; sourceTree = "<group>";};
+    D00000000000000000000001 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000001,A00000000000000000000002,A00000000000000000000003,A00000000000000000000004,A00000000000000000000008); runOnlyForDeploymentPostprocessing = 0;};
+    D00000000000000000000002 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+    D00000000000000000000003 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+    E00000000000000000000001 = {
+      isa = PBXNativeTarget;
+      buildConfigurationList = F00000000000000000000002;
+      buildPhases = (D00000000000000000000001,D00000000000000000000002,D00000000000000000000003);
+      buildRules = (); dependencies = (); name = WatchHR; productName = WatchHR;
+      productReference = B00000000000000000000007;
+      productType = "com.apple.product-type.application";
+    };
+    E00000000000000000000002 = {
+      isa = PBXProject;
+      attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 2620; TargetAttributes = {E00000000000000000000001 = {CreatedOnToolsVersion = 26.2; ProvisioningStyle = Automatic; SystemCapabilities = {com.apple.HealthKit = {enabled = 1;}; com.apple.BackgroundModes = {enabled = 1;};};};};};
+      buildConfigurationList = F00000000000000000000001;
+      compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0;
+      knownRegions = (en, Base); mainGroup = C00000000000000000000001;
+      productRefGroup = C00000000000000000000004; projectDirPath = ""; projectRoot = "";
+      targets = (E00000000000000000000001);
+    };
+    F00000000000000000000001 = {isa = XCConfigurationList; buildConfigurations = (F00000000000000000000011,F00000000000000000000012); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+    F00000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (F00000000000000000000021,F00000000000000000000022); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+    F00000000000000000000011 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; SWIFT_OBJC_BRIDGING_HEADER = Watch/HeartBluetoothFactory.h; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; SDKROOT = watchos; WATCHOS_DEPLOYMENT_TARGET = 26.0;};};
+    F00000000000000000000012 = {isa = XCBuildConfiguration; name = Release; buildSettings = {CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; SWIFT_OBJC_BRIDGING_HEADER = Watch/HeartBluetoothFactory.h; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SDKROOT = watchos; WATCHOS_DEPLOYMENT_TARGET = 26.0;};};
+    F00000000000000000000021 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+      PRODUCT_BUNDLE_IDENTIFIER = dev.openpack.local.watchhr; PRODUCT_NAME = "$(TARGET_NAME)";
+      INFOPLIST_FILE = Watch/Info.plist; GENERATE_INFOPLIST_FILE = NO;
+      CODE_SIGN_ENTITLEMENTS = Watch/WatchHR.entitlements; CODE_SIGN_STYLE = Automatic;
+      DEVELOPMENT_TEAM = ""; TARGETED_DEVICE_FAMILY = 4; SUPPORTED_PLATFORMS = "watchos watchsimulator";
+      SWIFT_EMIT_LOC_STRINGS = NO; SWIFT_STRICT_CONCURRENCY = minimal;
+      LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks");
+      ENABLE_PREVIEWS = YES;
+    };};
+    F00000000000000000000022 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+      PRODUCT_BUNDLE_IDENTIFIER = dev.openpack.local.watchhr; PRODUCT_NAME = "$(TARGET_NAME)";
+      INFOPLIST_FILE = Watch/Info.plist; GENERATE_INFOPLIST_FILE = NO;
+      CODE_SIGN_ENTITLEMENTS = Watch/WatchHR.entitlements; CODE_SIGN_STYLE = Automatic;
+      DEVELOPMENT_TEAM = ""; TARGETED_DEVICE_FAMILY = 4; SUPPORTED_PLATFORMS = "watchos watchsimulator";
+      SWIFT_EMIT_LOC_STRINGS = NO; SWIFT_STRICT_CONCURRENCY = minimal;
+      LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks");
+    };};
+  };
+  rootObject = E00000000000000000000002;
+}
