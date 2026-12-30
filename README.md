@@ -4,7 +4,9 @@ An indoor cycling game that runs in the browser. Connect a smart trainer and rid
 
 **[Play at openpack.bike](https://openpack.bike)** · [Trainer setup](TRAINER_SETUP.md) · [Contribute](CONTRIBUTING.md) · [Credits](THIRD_PARTY.md)
 
-![Riding in a group through the mountains in OpenPack](docs/ride.jpg)
+![Riding in a group through Ljubljana in OpenPack](docs/ride.jpg)
+
+<sub>Ljubljana, from a GPX file. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).</sub>
 
 ## Features
 
