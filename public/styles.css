@@ -3498,7 +3498,9 @@ a.op-brand { gap:0; color:var(--fg); text-decoration:none; }
 .op-brand .op-logo { display:block; height:18px; width:auto; }
 a.op-brand:hover { text-decoration:none; }
 .op-project-link { min-height:30px; gap:6px; text-decoration:none; }
-.op-project-link span, .op-project-link:hover { color:var(--accent); text-decoration:none; }
+.op-project-link:hover { color:var(--accent); text-decoration:none; }
+.op-github { gap:8px; }
+.op-github svg { width:18px; height:18px; flex:none; display:block; }
 .op-history { padding:4px 7px; color:rgba(230,237,243,.85); text-decoration:none; }
 .op-history svg { width:15px; height:15px; display:block; }
 .op-history:hover { border-color:var(--accent); color:var(--accent); text-decoration:none; }
@@ -3513,11 +3515,12 @@ a.op-brand:hover { text-decoration:none; }
   .op-shell-landing .op-top-left { gap:8px; }
   .op-shell-landing .op-top .op-account-chip { padding-inline:8px; font-size:15px; letter-spacing:.06em; }
 }
-/* Keep both labels beside the wordmark on phones, without the skewed pill frames. */
+/* Phones: GitHub's mark and the Credits label beside the wordmark, without the skewed pill frames. */
 @media (max-width:500px) {
   .op-shell-landing .op-brand .op-logo { width:min(95px, 19vw); height:auto; }
   .op-project-link { padding-inline:0; font-size:10px; letter-spacing:.02em; }
   .op-top .op-project-link::before, .op-project-link span { display:none; }
+  .op-github svg { width:22px; height:22px; }
 }
 @media (max-width:359px) {
   .op-shell-landing .op-top .op-history { min-width:36px; padding-inline:8px; }
